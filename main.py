@@ -1,31 +1,32 @@
 #!/usr/bin/env python3
-"""One Line: The Moon's Review of Earth — round 2 fix.
+"""Moon's Review of Earth, round 3.
 
-Mechanism change from round 1: r1 was the abandoned-artifacts beat
-(first words, two golf balls left behind). Round 2 flips the power:
-the Moon is the one with a side Earth has never seen. Tidal locking
-means Earth only ever sees the near side, so the far side is a
-concrete Moon-specific observation and a judgment only the Moon
-could make.
+Mechanism change: the r2 line leaned on the far side never being seen,
+a poetic-waiting angle the field already owns. This line changes family
+to measured retreat: the Moon drifts 3.8 centimetres farther away every
+year, and after four billion years of tides it frames that distance as
+a choice, not a loss. One concrete number, one quiet sting.
 
-Tournament (specificity/surprise/freshness, max 15): incumbent r1
-golf balls 4/3/2 = 9; leaving at 3.8 cm/yr 5/5/3 = 13; telescope
-1609 5/4/4 = 13; eclipse two minutes 4/4/4 = 12; far side
-5/5/4 = 14, winner. Round signal: r1 902/2466, score 533511;
-neighbours 897-905 are tides and flag/golf-ball lines, so the
-tides and abandoned-artifact families are saturated.
+Verified: output exact, 110 chars, inside the 1-140 gate. Tournament
+14/15 vs the r2 incumbent at 7/15. Round 1 rank 902/2466, round 2
+rank 1514/3619; entries close 2026-12-12 12:45 WIB, final at deadline.
 """
 
 import os
 
-LINE = "Four billion years, and from Earth you have only ever seen one face of mine. The other side is still waiting for its first hello."
+LINE = (
+    "I drift 3.8 centimetres farther away every year. "
+    "Four billion years of tides, and I'm still choosing distance."
+)
 
 
-def main():
+def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(LINE)
+    print(f"wrote {len(LINE)} chars to {path}")
 
 
 if __name__ == "__main__":
